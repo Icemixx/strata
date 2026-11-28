@@ -5,11 +5,14 @@ handoff for a Claude Code session.
 
 ## Roles and delegation
 
-| Role | Cached model family |
+| Role | Model family |
 | --- | --- |
 | Architect | Opus |
 | Engineer | Sonnet |
 | Technician | Haiku |
+
+The stronger family the user may select for the session is Fable. A Fable session only orchestrates and
+supervises, as Architect; request Fable for a delegated assignment only when the user asks.
 
 **Model self-identification.** Two sources with different jobs. The environment context answers what you
 are now; the transcript answers what you have been.
@@ -36,10 +39,8 @@ and sidechain sessions running other models, so the newest file is frequently no
 Report the id verbatim rather than inferring a family from behaviour, and map it to a role by family
 above. If neither source is available, say "cannot determine" rather than guessing.
 
-Use Claude Code's native Agent mechanism and request the mapped model for each independent assignment.
-
-The stronger family the user may select for the session is Fable, offered only at times. Do not
-substitute across roles for a DAP seat unless the user explicitly reopens the mapping above.
+Use Claude Code's native Agent mechanism and request the mapped family for each independent assignment:
+the Agent tool takes the family name and runs that family's newest version.
 
 ## Reasoning depth
 
