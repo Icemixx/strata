@@ -5,11 +5,13 @@ for a Codex session.
 
 ## Roles and delegation
 
-| Role | Model family | Recognized runtime model id |
-| --- | --- | --- |
-| Architect | Astra | `gpt-6-astra` |
-| Engineer | Sol | `gpt-6-sol` |
-| Technician | Luna | `gpt-6-luna` |
+| Role | Model family |
+| --- | --- |
+| Architect | Sol |
+| Engineer | Terra |
+| Technician | Luna |
+
+The stronger family the user may select for the session is Astra, which Codex always offers.
 
 **Model self-identification.** A Codex session's reliable self-identification source is the runtime's
 `turn_context` record for the current turn. In a native rollout, this is persisted as JSONL at
@@ -19,16 +21,20 @@ latest `turn_context.payload.model`. That field returns the exact runtime model 
 It wins over session-start metadata, model catalogs or caches, requested thread settings, delegation-tool
 model lists, and inference from behavior; none of those identifies the model executing the current turn.
 
-Map the returned id to a role only by exact match with the recognized runtime-model-id column above. The
-shared `astra`, `sol`, and `luna` spelling in those ids is a current naming convention, not a guaranteed
-id-to-family contract: do not parse an unlisted id's suffix or display name. If the current rollout cannot
-be selected unambiguously, has no current-turn `turn_context.payload.model`, or returns an unlisted id,
-state the exact available fact and what cannot be determined; if no source is available, disclose
-"cannot determine" rather than guessing or stopping.
+For a runtime id of the form `gpt-<version>-<family>`, read the family after the final hyphen and match
+it case-insensitively to the table or the session family. For other id formats, use the live model
+catalog if it identifies the family for that exact id. Map the family to its role. A user-selected Astra
+session acts as Architect under `active-agent.md`, *Capability roles and delegation*. If the current
+rollout cannot be selected unambiguously, the current-turn model field is missing, or the family cannot
+be resolved, report the exact available fact and what cannot be determined. If no source is available,
+report "cannot determine" and continue.
 
-Use Codex's in-session delegation tools. A full-history fork inherits the parent model; select a model
-only with an isolated or bounded-history assignment. Delegated agents work in the shared workspace, so
-their file edits are immediately visible.
+Use Codex's in-session `spawn_agent` tool. For each assignment, find the role's family in the live
+declaration of the tool's `model` parameter. Compare dot-separated version components numerically to
+choose the newest offered version in that family, then pass its exact id as `model` with
+`fork_turns="none"`. A full-history fork inherits the parent model. Request Astra for a delegated
+assignment only when the user asks. Delegated agents work in the shared workspace, so their file edits
+are immediately visible.
 
 ## Reasoning depth
 
@@ -38,19 +44,9 @@ Codex exposes `/reasoning` as the current-chat control. The persistent configura
 changes its own effort; selecting `reasoning_effort` when spawning an agent changes the child, not the
 parent.
 
-The legal values are model-dependent. In the delegation tool declaration observed on 2026-09-24, the
-recognized models above expose:
-
-| Model | Values |
-| --- | --- |
-| `gpt-6-astra` | `low`, `medium`, `high`, `xhigh`, `max`, `ultra` |
-| `gpt-6-sol` | `low`, `medium`, `high`, `xhigh`, `max`, `ultra` |
-| `gpt-6-luna` | `low`, `medium`, `high`, `xhigh`, `max` |
-
-Do not treat that table as a permanent global ladder. The configuration schema also accepts `minimal`,
-but that declaration does not offer it for these three models; compatibility belongs to the selected
-model's live catalog. Re-verify after a Codex or model-catalog change rather than carrying these values
-forward on memory.
+The accepted values depend on the offered version of each family. For a delegated agent, read the
+selected model's accepted `reasoning_effort` values in the live `spawn_agent` declaration. For the main
+session, read the values offered by the current effort control for the selected model.
 
 When the native rollout is available, read the current value from the latest current-turn
 `turn_context.payload.effort`, selecting the rollout by `CODEX_SESSION_ID` as described above. It is a
