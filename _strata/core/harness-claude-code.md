@@ -38,8 +38,8 @@ above. If neither source is available, say "cannot determine" rather than guessi
 
 Use Claude Code's native Agent mechanism and request the mapped model for each independent assignment.
 
-Do not replace Opus with Fable or substitute across roles for a DAP seat unless the user explicitly
-reopens the mapping above.
+The stronger family the user may select for the session is Fable, offered only at times. Do not
+substitute across roles for a DAP seat unless the user explicitly reopens the mapping above.
 
 ## Reasoning depth
 

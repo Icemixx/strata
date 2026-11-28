@@ -35,7 +35,7 @@ The three roles are:
 | Technician | Reliable execution of clear instructions |
 
 The selected model remains Active Agent. Manual switching is unnecessary when the harness can invoke the
-needed role. Model names and role-to-model mappings belong only in the harness dossiers; shared procedures use Architect, Engineer, and Technician. Load the applicable harness dossier before starting any agent, to resolve its role to a model, and before using the harness's other mechanics.
+needed role. Model names and role-to-model mappings belong only in the harness dossiers, which name a model family and never a version: families are upgraded often and keep older versions offered alongside, so a role uses the newest version of its family that the harness offers. A dossier may also name a stronger family that the user selects by hand to run the session: that model orchestrates and oversees as Architect, and delegated work keeps the dossier's mapping, requesting that family only when the user asks. Shared procedures use Architect, Engineer, and Technician. Load the applicable harness dossier before starting any agent, to resolve its role to a model, and before using the harness's other mechanics.
 
 - Before doing any task yourself — whether the user asked for it, you chose it, an automatic trigger
   started it, or the harness's own workflow calls for it — choose the cheapest role whose judgment is
