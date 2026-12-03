@@ -37,6 +37,12 @@ Give every seat the same decision, evidence, constraints, and candidate options,
 independent review lenses. Reviewers do not edit or coordinate with one another. The Active Agent
 synthesizes their votes and reasoning.
 
+Keep every leaning out of the council. The brief states the options without the user's or the Active
+Agent's preference between them and without labels such as "recommended". When a record or file a seat
+may read already states such a preference, the brief names it, down to the section, and tells every seat
+not to read it. Each seat reports whether it met a stated preference anyway; the synthesis and the
+Rationale entry name every seat that did.
+
 A clear vote winner is selected. Without a clear winner, select the best-supported option from the
 evidence and reasoning. Preserve material dissent; do not default to the most conservative option.
 
