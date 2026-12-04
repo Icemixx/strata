@@ -62,6 +62,12 @@ needed role. Model names and role-to-model mappings belong only in the harness d
   through test fixtures or processes its commands start. Before handover, finish or safely stop
   processes using the resource, or explicitly transfer responsibility for them to the new owner. A
   checkpoint report does not release the resource.
+- When more than one agent, you included, edits files in the repository at the same time, give each
+  delegated agent its own working copy, such as a separate Git worktree. In a shared working tree each
+  agent's checks run against the others' unfinished edits, so a result says nothing about the agent's own
+  change. A new copy lacks ignored files, such as installed dependencies and local test fixtures, so the
+  assignment names how the agent obtains those its checks need. Each agent runs its item's checks in its
+  own copy; you integrate the copies into the main working tree and run the combined checks once.
 - When routing depends on a fact that drifts — model availability, quota, reset time, environment or tool
   capability — verify it in the current turn rather than from memory or an earlier session.
 - A high-risk change (synchronization or merging, schema or stored data, money, deletion, security or
