@@ -39,9 +39,9 @@ routing a record, consolidating -- is ordinary shared-kit work and needs no seco
 
 ## Canonical change
 
-**Work from a temporary clone inside the project folder.** Clone the canonical repository into a
-git-ignored temporary folder inside the project the session works in — `.temp/strata/` unless the project
-names another — confirming first that the folder is ignored. Edit, commit, and push from that clone, verify
+**Work from a temporary clone inside the project folder.** Clone the canonical repository into `strata/`
+inside the temporary folder of the project the session works in (`instructions.md`, Scope and authority),
+`.temp/strata/` unless the project names another folder. Edit, commit, and push from that clone, verify
 the push, install the change locally as the end of this section describes, then delete the clone. Never keep a canonical checkout elsewhere, and never put the session's
 working material, such as a debate or a report, inside the clone.
 

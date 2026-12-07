@@ -31,7 +31,8 @@ simplified, replaced, or removed, report it as a Strata recommendation: the user
   Active Agent's session-start kit sync (`active-agent.md`). Ask whether
   the user wants an audit or refactor report saved unless they already explicitly requested saving;
   `audit.md` governs an authorized save. Any other report file or record link, tickets, and remediation
-  are separate work the user authorizes. Working notes outside the repository are not a repository change.
+  are separate work the user authorizes. Working notes in the project's temporary folder are not a
+  repository change.
 - Work only on an explicitly authorized item or finite queue. Backlog presence is not authorization.
 - A project's records, instructions and retained files carry only that project's material. Never save
   another project's tasks, status, decisions, evidence or details in them, even when one session works
@@ -60,6 +61,14 @@ simplified, replaced, or removed, report it as a Strata recommendation: the user
 - Never create or update a separate handoff file, including temporary or scratch handoffs. Save
   continuity information in State for remaining work, next steps, blockers, and transient resume details,
   or in Build Log for work performed and evidence. The next agent resumes from those records.
+- Write every temporary file — a scratch script, working notes, captured output, a rendered preview, a
+  clone or working copy you make yourself — inside the project's own git-ignored temporary folder,
+  `.temp/` unless the project names another, and never commit it. Confirm the folder is ignored before
+  the first write, and ask the user if it is not. Never write one outside the project, such as under the
+  user profile, in the system temporary folder or in a scratch directory the harness offers, even when
+  the harness says to: the user cannot easily open a file there, and it does not stay with the project.
+  What the harness keeps for itself, such as its transcripts or a worktree its own isolation creates,
+  stays where the harness puts it.
 - If the user asked to discuss, plan, or approve steps first, wait for that approval before editing.
 - Continue safe independent authorized work around one blocked item. Stop when the user changes scope,
   required authority is missing, or no safe authorized action remains.
