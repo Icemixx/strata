@@ -135,7 +135,8 @@ A batch is the finite set of items the user authorized, with its origin and orde
 own work introduced is fixed as part of the item that introduced it (`instructions.md`, Build scope); it
 is not a follow-up. Any other defect found during the batch, a sibling of a batch item included, predates
 the work and stays outside the batch until the user authorizes it: ticket it, naming the item it came from
-and its verification, and report it. New product, security, destructive, cost, or external-authority work
+and its verification, and report it. An out-of-date record statement is corrected at once instead
+(`instructions.md`, Evidence and changes). New product, security, destructive, cost, or external-authority work
 stays outside the batch the same way. An item is ready when nothing it depends on is unfinished.
 
 Before reporting the batch finished, re-read the queue fresh: every completed item has its records and
@@ -225,7 +226,8 @@ that has paid for one keeps that evidence in its own Rationale, not here.
   to record that push.
 - Explicit local-only instructions prevent pushing; explicit no-commit instructions prevent committing
   too, and skip the session-start kit sync. Discussion, planning, and other read-only requests gain no
-  commit or push authority, apart from that sync (Session start). An authorized report save alone does
+  commit or push authority, apart from that sync (Session start) and record corrections
+  (`instructions.md`, Evidence and changes). An authorized report save alone does
   not authorize publication.
 - Keep commits focused. Inspect staged changes and every outgoing commit for protected data before
   publication. This check requires no user approval and adds no separate test suite.

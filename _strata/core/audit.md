@@ -32,7 +32,7 @@ The first pass delivers the assessment in the reply. For every finding, identify
 
 The assessment states revision, scope, coverage, prioritized findings, literal verification, exclusions, blockers, and supported strengths. It is **Complete for declared scope** when every required area was reviewed or explicitly excluded and findings were recorded; defects may remain unfixed. It is **Partial** when a required area was not assessed. Remediation status is separate. Do not claim whole-application correctness beyond the covered scope.
 
-Close with up to five supported material correctness risks if the application ships as examined; fewer or none are valid. Completing the assessment does not authorize tickets or remediation, launch a refactor review, or generate a Guide.
+Close with up to five supported material correctness risks if the application ships as examined; fewer or none are valid. Completing the assessment does not authorize tickets or remediation, launch a refactor review, or generate a Guide; out-of-date record statements are the exception, corrected at once (`instructions.md`, Evidence and changes) and listed in the assessment.
 
 ## Save the report
 

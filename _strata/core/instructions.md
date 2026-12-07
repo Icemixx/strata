@@ -28,7 +28,8 @@ simplified, replaced, or removed, report it as a Strata recommendation: the user
 
 - Answer, explanation, review, audit, diagnosis, and planning requests are read-only. The first pass
   delivers its assessment in the reply and creates or changes no file in the repository, apart from the
-  Active Agent's session-start kit sync (`active-agent.md`). Ask whether
+  Active Agent's session-start kit sync (`active-agent.md`) and record corrections (Evidence and
+  changes). Ask whether
   the user wants an audit or refactor report saved unless they already explicitly requested saving;
   `audit.md` governs an authorized save. Any other report file or record link, tickets, and remediation
   are separate work the user authorizes. Working notes in the project's temporary folder are not a
@@ -87,7 +88,8 @@ A defect the work introduced is part of the work: it does not occur at the commi
 found — by a test, a review or a later step. A defect that already occurs at that commit predates the
 work, even when the work is what found it: it is new work, recorded as its own item for the user (a
 delegated agent reports it to the Active Agent), unless the authorized item's own acceptance requires
-fixing it.
+fixing it. An out-of-date record statement is not such an item: it is corrected at once (Evidence and
+changes).
 
 Usefulness alone does not justify these additions; they must satisfy the inclusion test above.
 
@@ -133,6 +135,13 @@ additions. Explain any change whose connection to the requested result would not
   how many were open when it ran.
 - When a moved file or heading has inbound references, repair every surviving reference. Remove a
   reference only when its claim was deliberately removed.
+- Correct an out-of-date statement in a project record as soon as you find it, whatever the request,
+  without asking: a path, name, link, count, status or description that the code, the files or a later
+  record shows has changed. Use `consolidation.md` when the correction removes or merges claims. A dated
+  entry keeps what it said: point a dead link in it at the commit that last held the target, and add a
+  dated note where its claim no longer holds. A correction changes records only, never code or behavior,
+  and never what a recorded ruling decided: evidence against a ruling goes to the user. Only the Active
+  Agent edits records; a delegated agent reports the statement to it.
 - When an existing check inspected moved content, point that check at the new owner and demonstrate that
   it can still detect its target failure.
 - When a check's empty result is itself the finding, demonstrate that the check can detect its target
