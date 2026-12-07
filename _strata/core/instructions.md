@@ -140,8 +140,9 @@ additions. Explain any change whose connection to the requested result would not
   record shows has changed. Use `consolidation.md` when the correction removes or merges claims. A dated
   entry keeps what it said: point a dead link in it at the commit that last held the target, and add a
   dated note where its claim no longer holds. A correction changes records only, never code or behavior,
-  and never what a recorded ruling decided: evidence against a ruling goes to the user. Only the Active
-  Agent edits records; a delegated agent reports the statement to it.
+  and never what a recorded ruling decided: evidence against a ruling goes to the user. A delegated
+  agent corrects one only when its assignment says so; otherwise it reports the statement to the
+  Active Agent.
 - When an existing check inspected moved content, point that check at the new owner and demonstrate that
   it can still detect its target failure.
 - When a check's empty result is itself the finding, demonstrate that the check can detect its target
