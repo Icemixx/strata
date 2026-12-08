@@ -58,7 +58,8 @@ simplified, replaced, or removed, report it as a Strata recommendation: the user
   it. A relevant non-sensitive fact may be recorded independently in its owning authority; the protected
   source material itself is never ingested.
 - Preserve unrelated work and inspect an existing file completely before editing or removing it, apart
-  from the narrower reads `context-routing.md` sets for `state/current.md` and for Build Log entries.
+  from the narrower reads `context-routing.md` sets for `state/current.md`, for Build Log entries and for
+  record corrections.
 - Never create or update a separate handoff file, including temporary or scratch handoffs. Save
   continuity information in State for remaining work, next steps, blockers, and transient resume details,
   or in Build Log for work performed and evidence. The next agent resumes from those records.
@@ -138,11 +139,13 @@ additions. Explain any change whose connection to the requested result would not
 - Correct an out-of-date statement in a project record as soon as you find it, whatever the request,
   without asking: a path, name, link, count, status or description that the code, the files or a later
   record shows has changed. Use `consolidation.md` when the correction removes or merges claims. A dated
-  entry keeps what it said: point a dead link in it at the commit that last held the target, and add a
-  dated note where its claim no longer holds. A correction changes records only, never code or behavior,
-  and never what a recorded ruling decided: evidence against a ruling goes to the user. A delegated
-  agent corrects one only when its assignment says so; otherwise it reports the statement to the
-  Active Agent.
+  passage, one that records what was true or decided on its date, such as a Build Log or Rationale entry
+  or a batch or checkpoint note, keeps what it said: point a dead link in it at the commit that last held
+  the target, and add a dated note where its claim no longer holds; in the Build Log that note is a new
+  entry (`context-routing.md`). Text that states what is true now, such as a ticket's first line or a
+  summary, is corrected in place. A correction changes records only, never code or behavior, and never
+  what a recorded ruling decided: evidence against a ruling goes to the user. A delegated agent corrects
+  one only when its assignment says so; otherwise it reports the statement to the Active Agent.
 - When an existing check inspected moved content, point that check at the new owner and demonstrate that
   it can still detect its target failure.
 - When a check's empty result is itself the finding, demonstrate that the check can detect its target

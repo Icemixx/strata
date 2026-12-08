@@ -163,6 +163,11 @@ Update each authority in the same meaningful transaction that changes its inform
   result, and the failures that changed the approach, not every step and receipt; and
 - Guide is generated only when the user explicitly asks to generate the Guide.
 
+When a change closes an item, changes its status or scope, or replaces a ruling, search every file under
+`state/` except `state/completed/`, and every file under `rationale/`, for that item's or ruling's ID as a
+whole word, and correct each mention that no longer holds in the same change (`instructions.md`, Evidence
+and changes).
+
 When Guide generation is requested, follow `_strata/core/guide-generation.md`.
 
 State is the rolling durable handoff. An `IN PROGRESS` or `BLOCKED` entry retains the remaining work,
@@ -187,7 +192,8 @@ happen in the same sitting and are committed under Commit and publication. Then:
   Evidence and changes. The evidence record's own containing commit need not name itself; the final
   reply gives its full ID. Do not create another commit just to insert that record's own hash. A summary
   of a result is not the result.
-- Correct any contradiction the work created, now, in the same change.
+- Correct any contradiction the work created, now, in the same change, including each mention the ID
+  search under Authority transaction and continuity finds.
 - Never let "shipped" imply "observed". Say which one you have.
 - Turn confirmed defects found-but-not-fixed **in this project's own work** into their own queue items
   immediately. Non-defect additions follow common Instructions, Build scope: suggest them in the reply,
