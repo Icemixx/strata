@@ -85,6 +85,14 @@ sidechains, metadata-only, empty, and bootstrap-only candidates.
 Main-session records and compaction summaries may be needed to reconstruct continuity. Recover only the
 portion needed for the task and verify all claimed artifacts in the live repository.
 
+Claude Code keeps per-project memory notes in `<user-home>/.claude/projects/<encoded-project-path>/memory/`,
+with an index, `MEMORY.md`, that loads at every session start. The notes are instruction context and go stale
+like records, so the mention search in `active-agent.md`, Authority transaction and continuity, covers the notes
+and their index; it reads them only to correct them and never copies their content into a project record. A
+note that no longer holds is rewritten, or deleted when nothing in it still holds. Each note has exactly one
+index line, a hook under about 200 characters. A note keeps no dated history, which belongs in the project's
+Build Log, and does not repeat a rule the always-read instructions already carry.
+
 ## Permissions, artifacts, and publication
 
 Claude Code permission modes and background execution govern what the harness can run; they do not grant

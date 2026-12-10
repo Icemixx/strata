@@ -14,7 +14,7 @@ Record the revision and worktree state, requested roots, records and flows, excl
 
 ## Establish governing claims
 
-Read the relevant Instructions, technical State, tickets, Rationale, and Build Log with their different time meanings. A dated Build Log event remains a dated observation; its disagreement with current State does not establish a conflict merely because one is newer. Establish which requirements and invariants govern before treating an implementation, comment, or test as a pass.
+Read the relevant Instructions, technical State, tickets, Rationale, and Build Log with their different time meanings. Superseded Rationale is history, not a governing claim. A dated Build Log event remains a dated observation; its disagreement with current State does not establish a conflict merely because one is newer. Establish which requirements and invariants govern before treating an implementation, comment, or test as a pass.
 
 ## Check claims and behavior in both directions
 
@@ -24,7 +24,7 @@ Apply the relevant correctness lenses: data, schema, and access integrity; versi
 
 ## Compare records
 
-Find duplicates, overlapping or contradictory claims, superseded claims left live, wrong current/completed status, missing qualifications, and broken evidence relationships. Use `consolidation.md` for the semantic definitions. Do not select the newest record merely to resolve a conflict: preserve competing claims and request the decision that evidence cannot supply. Intentional complementary records remain distinct.
+Find duplicates, overlapping or contradictory claims, superseded claims left live, a replaced decision outside `rationale/superseded/`, wrong current/completed status, missing qualifications, and broken evidence relationships. Use `consolidation.md` for the semantic definitions. Do not select the newest record merely to resolve a conflict: preserve competing claims and request the decision that evidence cannot supply. Intentional complementary records remain distinct.
 
 ## Assess without changing anything
 

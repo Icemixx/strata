@@ -163,10 +163,22 @@ Update each authority in the same meaningful transaction that changes its inform
   result, and the failures that changed the approach, not every step and receipt; and
 - Guide is generated only when the user explicitly asks to generate the Guide.
 
-When a change closes an item, changes its status or scope, or replaces a ruling, search every file under
-`state/` except `state/completed/`, and every file under `rationale/`, for that item's or ruling's ID as a
-whole word, and correct each mention that no longer holds in the same change (`instructions.md`, Evidence
-and changes).
+Record a user's ruling, request or answer with the user's own words, quoted verbatim from the message with
+its date, beside any summary of them; for a rule in Instructions, `context-routing.md`, Instruction
+audiences, says where the quote sits. Never present a summary as the user's words; when only a paraphrase
+exists, mark it "paraphrase, words not kept".
+
+When a change closes an item, changes its status or scope, or records a ruling (a new one, one that replaces
+another, or the user's answer to a question a record holds open), find its other mentions and correct each
+one that no longer holds in the same change (`instructions.md`, Evidence and changes). This mention search
+covers every file under `state/` except `state/completed/`, every file under `rationale/` except
+`rationale/superseded/`, and the project's instruction files (`project_instructions.md` and the items it
+lists); the search for a free ticket ID still covers all of `state/` (`context-routing.md`, State contract).
+Search for the ID as a whole word and, case-insensitively, for at least one distinctive term of what
+changed: a name, field, label or quoted phrase from the replaced rule or the answered question, not an
+ordinary word, in each of its spellings, such as a legacy name. A mention need not carry the ID, and a
+ruling may have none. Where a harness keeps notes across sessions, its dossier, loaded for this search, says
+how the search covers them.
 
 When Guide generation is requested, follow `_strata/core/guide-generation.md`.
 
@@ -192,7 +204,7 @@ happen in the same sitting and are committed under Commit and publication. Then:
   Evidence and changes. The evidence record's own containing commit need not name itself; the final
   reply gives its full ID. Do not create another commit just to insert that record's own hash. A summary
   of a result is not the result.
-- Correct any contradiction the work created, now, in the same change, including each mention the ID
+- Correct any contradiction the work created, now, in the same change, including each mention the
   search under Authority transaction and continuity finds.
 - Never let "shipped" imply "observed". Say which one you have.
 - Turn confirmed defects found-but-not-fixed **in this project's own work** into their own queue items

@@ -10,7 +10,8 @@ Instructions governs conduct and routing. Project information has three authorit
 - **State** owns WHAT is current, including work status.
 - **Rationale** owns WHY decisions that outlast the current run were made. A choice about how one run is
   carried out, such as a recovery step, an ordering or a tool workaround, is one line in that run's Build
-  Log entry instead.
+  Log entry instead. Decisions in force are live; a replaced one keeps its record in cold storage
+  (Rationale lifecycle).
 - **Build Log** owns HOW work was performed and the evidence observed.
 
 There are four authorities: Instructions, State, Rationale, Build Log. **The code is what makes technical
@@ -23,7 +24,9 @@ items it lists. `project/` is everything the project owns: `project_instructions
 project items it lists, and the record folders `state/`, `rationale/` and `build-log/`.
 
 Each record folder always has its `index.md`; `state/` also always has `current.md` and
-`completed/index.md`. Deeper branches are project-defined. Authority records use ordinary Markdown.
+`completed/index.md`, and `rationale/` has `superseded/index.md` once a decision has been replaced; it is
+never created empty or at initialization. Deeper branches are project-defined. Authority records use
+ordinary Markdown.
 
 ## Supporting material: `_sediment/`
 
@@ -36,6 +39,12 @@ authority makes provisional thinking read as decided. A discussion stays after i
 authority records what was decided, the discussion records how it was reached. Deliberation whose outcome
 has shipped, a debate included, may be removed only when the user decides to, never automatically; a record
 that still cites it then cites it at a commit that contains it.
+
+A deliberation file keeps no section maintained as current truth: what is decided goes to its owning
+authority, and the file keeps its words as the record of how it was reached. Read a deliberation statement
+as history and check the owning authority before relying on it. When an outcome ships, one dated line at
+the head of the affected section, naming the authority that now holds it, is enough; do not annotate each
+passage. A debate branch gets no such line (`debate.md`).
 
 **Retained specifications go in `_sediment/specs/`.** A specification is neither deliberation nor
 reference: it is a cold-start implementation contract, and `spec-building.md` owns its shape and its
@@ -133,6 +142,10 @@ Instructions is the only general startup authority. State loads for repository p
 continuation, status, and completion work. It does not load for unrelated questions or narrow,
 status-independent explanations. Loading State does not load Rationale or Build Log automatically.
 
+Anything the always-read files tell agents to read at every session start, such as a register of rulings
+or the text before the first ticket in `state/current.md`, states what holds now briefly and links its
+reasons and history instead of carrying them.
+
 Normally begin with the authority root index. An already-loaded stable link may route directly to a
 deeper record. Read every activated index completely without implicitly loading its children. Follow only
 links relevant to the task.
@@ -144,11 +157,14 @@ work item closes, is another: read the file's last entry and each entry that a s
 work's ticket ID or subject finds, not the whole file, because the change touches no other entry.
 Correcting an out-of-date statement in any other file (`instructions.md`, Evidence and changes) is the
 third: read the passage that holds the statement, the records the correction relies on, and each passage
-that a search of the file for the ID, name or path it concerns finds, not the whole file. If in doubt,
-read the rest of the file.
+that a search of the file for the ID, name or path it concerns finds, or that the mention search in
+`active-agent.md` finds, not the whole file. Adding a Rationale record, or moving one to superseded
+storage, is a fourth: read the index, the records the mention search finds for the decision's ID and
+distinctive terms, and the record being changed, not every record. If in doubt, read the rest of the file.
 
 Search the complete relevant authority tree before concluding information is absent when routing is
 ambiguous, expected information is missing, records conflict, or the task is cross-cutting.
+`rationale/superseded/` is searched only for the history of a named decision.
 
 ## State contract
 
@@ -173,7 +189,10 @@ minting a second ID:
 
 A ticket entry stays short: its status, the remaining work or next step, any blocker, and its links.
 Evidence, receipts, hashes, and the history of how the work progressed belong in Build Log, which the
-entry links.
+entry links. When an entry you change has grown past that, move its history to a new Build Log entry that
+the ticket's `How:` links, in the same change. The text before the first ticket summarizes what is open, not
+what closed. A heading in `state/current.md` whose tickets have all closed moves, with its text, to a leaf
+under `state/completed/` listed in that index, its relative links rewritten as for a ticket.
 
 Before changing `state/current.md`, read the first line of every ticket, which one search for lines that
 begin with `- ` and a ticket ID returns; the text before the first ticket; any batch or checkpoint note;
@@ -197,6 +216,31 @@ resolves from the entry's new location.
 When a closure claims a commit, resolve that commit in the local history, confirm it contains the shipped
 work, and match it to the dated evidence. When no commit can be established, say so with an evidence-only
 reason rather than citing a guessed, foreign, or self-referencing hash.
+
+## Rationale lifecycle
+
+Rationale holds decisions in force. A decision is in force until a later decision or a user ruling
+reverses, replaces or withdraws it, or until the feature, file or tool it governs no longer exists.
+Replacing one takes a named replacing record or ruling; disuse is not replacement. Keep each decision in a
+file of its own, so it can be read, linked and moved without the others. This applies to records added or
+changed from now on: a file that holds several decisions is split when one of them changes, not before.
+
+When a decision is replaced in full, move its file to `rationale/superseded/`, keeping its ID; rewrite its
+relative links, point every inbound link at the replacing record, or at the moved file where history is
+meant, and link the moved file from the replacing record. When a decision is replaced in part, the live
+record states only the rules still standing, and a superseded record holds the whole original text, dated,
+naming the record that replaced it. A live record never keeps a replaced rule beside the rule that
+replaced it.
+
+`rationale/superseded/` is cold, like completed State: it loads only for the history of a named decision,
+and the mention search in `active-agent.md` skips it. Its `index.md` is its only routing owner and is
+listed once in `rationale/index.md`; the first move creates both, with the links repaired, in one
+authority transaction. It is the branch the ten-record ceiling would otherwise create, and its own
+contents branch under the same rule.
+
+A list of decisions read at every session start, such as a register of rulings, holds only decisions in
+force, each in a sentence or two with a link to its record. A row whose ruling was replaced leaves the
+list; when it had no record of its own, its text becomes the superseded record created for it.
 
 ## Validation and authority updates
 

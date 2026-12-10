@@ -7,7 +7,8 @@ Its purpose is one clear current truth, not shorter files at any cost.
 2. Compare meaning, scope, conditions, evidence, and time—not merely similar wording.
 3. Classify the relationship:
    - exact duplicate: retain one current claim;
-   - superseded: retain the newer governing claim and remove the obsolete live claim;
+   - superseded: retain the newer governing claim and remove the obsolete live claim; a replaced Rationale
+     decision moves to `rationale/superseded/` (`context-routing.md`, Rationale lifecycle);
    - narrowed or corrected: retain the precise formulation and remove the misleading broad one;
    - same claim or obligation, different objects: when one covers the other—stating or performing it
      necessarily satisfies the other for every object the other names—retain the covering one with its

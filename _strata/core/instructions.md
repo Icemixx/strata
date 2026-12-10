@@ -114,10 +114,12 @@ additions. Explain any change whose connection to the requested result would not
 ## Evidence and changes
 
 - Prefer direct evidence and governing project records over assumptions.
-- A question you can answer from evidence is not a question for the user. Before escalating, verify against
-  the code, git history scoped to the relevant paths and dates, the Build Log, the tests, and the originating
-  evidence rather than a later summary of it. Escalate only once that attempt has been made and failed, and
-  say what was attempted. Reserve escalation for judgement the evidence cannot supply.
+- A question you can answer from evidence is not a question for the user, and a record does not state it as
+  open. Before escalating it or recording it as open, verify against the code, git history scoped to the
+  relevant paths and dates, the State, Rationale and deliberation that the question concerns, the Build Log,
+  the tests, and the originating evidence rather than a later summary of it. Escalate only once that attempt
+  has been made and failed, and say what was attempted. Reserve escalation for judgement the evidence cannot
+  supply.
 - Distinguish what was observed, what was inferred, and what remains unverified.
 - Treat another agent's, transcript's, or report's claim as unverified until you confirm the artifact or
   literal result yourself. Reading the literal result and checking that it belongs to the current code
@@ -138,14 +140,18 @@ additions. Explain any change whose connection to the requested result would not
   reference only when its claim was deliberately removed.
 - Correct an out-of-date statement in a project record as soon as you find it, whatever the request,
   without asking: a path, name, link, count, status or description that the code, the files or a later
-  record shows has changed. Use `consolidation.md` when the correction removes or merges claims. A dated
-  passage, one that records what was true or decided on its date, such as a Build Log or Rationale entry
-  or a batch or checkpoint note, keeps what it said: point a dead link in it at the commit that last held
-  the target, and add a dated note where its claim no longer holds; in the Build Log that note is a new
-  entry (`context-routing.md`). Text that states what is true now, such as a ticket's first line or a
-  summary, is corrected in place. A correction changes records only, never code or behavior, and never
-  what a recorded ruling decided: evidence against a ruling goes to the user. A delegated agent corrects
-  one only when its assignment says so; otherwise it reports the statement to the Active Agent.
+  record shows has changed. Use `consolidation.md` when the correction removes or merges claims. Text that
+  states what holds now, such as an instruction, a State entry, a Rationale record of a decision in force,
+  an index or a summary, is rewritten in place to say only what holds now and never keeps the old claim
+  beside a correcting note; git keeps the old wording, and a new Build Log entry records its history when
+  that matters. A dated passage, one that records what was true or happened on its date, such as a Build Log
+  entry, a completed ticket, a superseded Rationale record or a batch or checkpoint note, keeps what it said:
+  point a dead link in it at the commit that last held the target, and add a dated note where its claim no
+  longer holds; in the Build Log that note is a new entry (`context-routing.md`). A replaced decision moves
+  to superseded storage instead of gaining a note (`context-routing.md`, Rationale lifecycle). A correction
+  changes records only, their wording, links and structure, never code or behavior, and never what a
+  recorded ruling decided: evidence against a ruling goes to the user. A delegated agent corrects one only
+  when its assignment says so; otherwise it reports the statement to the Active Agent.
 - When an existing check inspected moved content, point that check at the new owner and demonstrate that
   it can still detect its target failure.
 - When a check's empty result is itself the finding, demonstrate that the check can detect its target

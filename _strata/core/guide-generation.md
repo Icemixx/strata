@@ -16,8 +16,9 @@ changed, or as part of initialization or conversion. It needs no audit first and
 
 ## Sources
 
-Read the codebase, and read the project's records: Rationale for settled decisions and rejected
-alternatives, Build Log for dated actions and observed results, State for current reality and open work.
+Read the codebase, and read the project's records: Rationale in force for settled decisions and rejected
+alternatives, and `rationale/superseded/` only where a rejected alternative's history matters, Build Log for
+dated actions and observed results, State for current reality and open work.
 Read the records in full; if one is too large to read whole, say in the report which parts you read.
 
 The records are not optional. Code alone cannot distinguish a deliberate constraint from a defect. In the
