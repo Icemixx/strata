@@ -90,6 +90,21 @@ A Codex turn ends when the session emits a message with no tool call after it. N
 `task_complete` 114 ms later with no intervening tool call. While work remains outstanding, a message must
 not be the turn's last action: report progress if useful, then issue the next call in the same turn.
 
+When local memory use is enabled, Codex injects the store's `memory_summary.md` into new sessions.
+The v1 store is `<CODEX_HOME>/memories/`, with `MEMORY.md` as its searchable registry. The v2 store is
+`<CODEX_HOME>/memories_v2/`, where the summary points directly into `rollout_summaries/`. See the
+[Codex memory documentation](https://learn.chatgpt.com/docs/customization/memories).
+
+The mention search in `active-agent.md`, *Authority transaction and continuity*, covers the injected
+summary, `MEMORY.md` where present, project-relevant notes in `extensions/ad_hoc/notes/`, and relevant
+guidance in the files the summary or registry points to. Check both stores when the client uses both.
+Keep memory content in Codex's local store. Disregard a stale claim as soon as it is confirmed.
+
+On an explicit user request to correct or forget a claim, add a `<timestamp>-<short-slug>.md` note under
+the store's `extensions/ad_hoc/notes/` with the replacement or the claim to remove. Codex applies the
+note during background consolidation and refreshes the generated summary and registry where present.
+Verify that the affected guidance and index reflect the request before reporting it complete.
+
 ## Permissions, artifacts, and publication
 
 Runtime sandbox and approval rules control execution; they do not grant task authority. Return useful
